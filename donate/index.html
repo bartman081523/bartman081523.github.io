@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Support Julian's open-source systems, firmware, and quantum software work via free platforms or direct crypto." />
+  <title>Support Julian — Free Platforms &amp; Direct Crypto</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: rgba(15, 30, 52, 0.78);
+      --border: rgba(125, 211, 252, 0.22);
+      --text: #e6f1ff;
+      --muted: #93a9c5;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 15% 5%, rgba(56, 189, 248, 0.16), transparent 60%),
+        radial-gradient(800px 500px at 85% 20%, rgba(129, 140, 248, 0.15), transparent 60%),
+        var(--bg);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 42px 20px 64px; }
+    header { text-align: center; padding: 26px 0 34px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      background: rgba(56, 189, 248, 0.08);
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
+    h1 { font-size: clamp(30px, 5vw, 46px); margin: 16px 0 10px; line-height: 1.12; }
+    .lead { max-width: 720px; margin: 0 auto; color: var(--muted); font-size: 17px; }
+    nav {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;
+      margin-top: 22px;
+    }
+    nav a, .btn {
+      text-decoration: none; color: var(--text);
+      border: 1px solid var(--border); background: rgba(15, 30, 52, 0.55);
+      border-radius: 10px; padding: 9px 14px; font-weight: 600; font-size: 14px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    nav a:hover, .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+    }
+    section { margin-top: 34px; }
+    h2 { font-size: 22px; margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+    .hint { color: var(--muted); font-size: 14px; margin: -6px 0 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .card h3 { margin: 0; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
+    .badge {
+      align-self: flex-start; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--accent); border: 1px solid var(--border); border-radius: 999px; padding: 3px 8px;
+    }
+    .crypto-card { align-items: flex-start; }
+    .addr-row {
+      display: flex; gap: 8px; width: 100%; align-items: stretch; margin-top: 4px;
+    }
+    code.addr {
+      flex: 1; overflow-wrap: anywhere; font-size: 12px; line-height: 1.45;
+      padding: 10px; border-radius: 10px; background: rgba(2, 6, 23, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22); color: #cfe8ff;
+    }
+    button.copy {
+      cursor: pointer; font: inherit; font-size: 12px; font-weight: 700;
+      color: #04111f; background: var(--accent); border: 0; border-radius: 10px;
+      padding: 0 12px; min-width: 68px;
+    }
+    button.copy:hover { filter: brightness(1.08); }
+    button.copy.copied { background: #34d399; }
+    .qr-wrap { margin-top: 14px; text-align: center; }
+    .qr-wrap img { width: 160px; height: 160px; border-radius: 12px; background: #fff; padding: 8px; }
+    .qr-wrap small { display: block; color: var(--muted); margin-top: 6px; }
+    .note {
+      margin-top: 16px; color: var(--muted); font-size: 13px;
+      border-left: 3px solid var(--accent); padding: 8px 12px; background: rgba(15, 30, 52, 0.4);
+    }
+    footer {
+      margin-top: 42px; text-align: center; color: var(--muted); font-size: 13px;
+      border-top: 1px solid var(--border); padding-top: 18px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="eyebrow">Open-Source Support</span>
+      <h1>Support Julian</h1>
+      <p class="lead">
+        Help fund development time, test hardware, and open repositories across firmware/BIOS tooling,
+        QSSC, Linux DRM work, and ML provenance audits. Free platforms and direct crypto only —
+        no GitHub Sponsors and no PayPal.
+      </p>
+      <nav>
+        <a href="https://github.com/bartman081523">GitHub @bartman081523</a>
+        <a href="https://github.com/bartman081523/bartman081523/blob/main/SUPPORT.md">SUPPORT.md</a>
+        <a href="#free-platforms">Free Platforms</a>
+        <a href="#crypto">Direct Crypto</a>
+      </nav>
+    </header>
+
+    <section id="free-platforms">
+      <h2>Free Donation Platforms</h2>
+      <p class="hint">
+        Established zero-fee / free-for-open-source platforms. Handles below are for
+        <code>bartman081523</code>; confirm the profile is active before sending a donation.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <span class="badge">0% fees · Open Source</span>
+          <h3>Liberapay</h3>
+          <p>One-time and recurring donations with transparent public accounting.</p>
+          <a class="btn" href="https://liberapay.com/bartman081523" rel="noopener">liberapay.com/bartman081523</a>
+        </article>
+        <article class="card">
+          <span class="badge">0% platform fee</span>
+          <h3>Ko-fi</h3>
+          <p>One-time tips and optional membership support.</p>
+          <a class="btn" href="https://ko-fi.com/bartman081523" rel="noopener">ko-fi.com/bartman081523</a>
+        </article>
+        <article class="card">
+          <span class="badge">Free for Open Source</span>
+          <h3>Open Collective</h3>
+          <p>Transparent project budgets and public expense tracking.</p>
+          <a class="btn" href="https://opencollective.com/bartman081523" rel="noopener">opencollective.com/bartman081523</a>
+        </article>
+        <article class="card">
+          <span class="badge">Free</span>
+          <h3>Buy Me a Coffee</h3>
+          <p>Simple one-time support and public updates.</p>
+          <a class="btn" href="https://www.buymeacoffee.com/bartman081523" rel="noopener">buymeacoffee.com/bartman081523</a>
+        </article>
+      </div>
+      <p class="note">
+        Platform profile copies (bio, about, FAQ text) for setting up or activating each account live in
+        the <a href="https://github.com/bartman081523/bartman081523/blob/main/donations/PLATFORM-PROFILES.md">PLATFORM-PROFILES.md</a> guide.
+      </p>
+    </section>
+
+    <section id="crypto">
+      <h2>Direct Crypto</h2>
+      <p class="hint">
+        Direct wallet transfers with no intermediary. Only send coins from the matching network.
+        Click any address to copy.
+      </p>
+      <div class="grid">
+        <article class="card crypto-card">
+          <span class="badge">Bitcoin Mainnet · Native SegWit (Bech32)</span>
+          <h3>Bitcoin (BTC)</h3>
+          <div class="addr-row">
+            <code class="addr" id="addr-btc">bc1q6kwt8jkty74ue9zjfwnek8dadzh2mgun08293e</code>
+            <button class="copy" type="button" onclick="copyAddr('addr-btc', this)">Copy</button>
+          </div>
+          <div class="qr-wrap">
+            <img src="assets/donate-btc.png" alt="Bitcoin donation QR code" />
+            <small>Scan to verify address</small>
+          </div>
+        </article>
+
+        <article class="card crypto-card">
+          <span class="badge">Ethereum Mainnet · ERC-20</span>
+          <h3>Ethereum (ETH)</h3>
+          <div class="addr-row">
+            <code class="addr" id="addr-eth">0x1b34A1bB06A3Af098Af30AB9e2A228c02718091f</code>
+            <button class="copy" type="button" onclick="copyAddr('addr-eth', this)">Copy</button>
+          </div>
+          <div class="qr-wrap">
+            <img src="assets/donate-eth.png" alt="Ethereum donation QR code" />
+            <small>Scan to verify address</small>
+          </div>
+        </article>
+
+        <article class="card crypto-card">
+          <span class="badge">Monero Mainnet</span>
+          <h3>Monero (XMR)</h3>
+          <div class="addr-row">
+            <code class="addr" id="addr-xmr">49mS1JGmZPSVZvZyh81QKxgsaLEU2sCtg4S84XTKRSew9jmaUjq2QBmL5ZEH52ntxGX7TNmPG2p9Z62UViKhpUvH26cn8iJ</code>
+            <button class="copy" type="button" onclick="copyAddr('addr-xmr', this)">Copy</button>
+          </div>
+          <div class="qr-wrap">
+            <img src="assets/donate-xmr.png" alt="Monero donation QR code" />
+            <small>Scan to verify address</small>
+          </div>
+        </article>
+      </div>
+      <p class="note">
+        Security note: always verify the address text (not only the QR) before sending. Never share seed phrases or private keys.
+      </p>
+    </section>
+
+    <footer>
+      <p>
+        <a href="https://github.com/bartman081523">GitHub</a> ·
+        <a href="https://github.com/bartman081523/bartman081523/blob/main/SUPPORT.md">SUPPORT.md</a> ·
+        <a href="https://github.com/bartman081523/bartman081523/blob/main/README.md">Profile README</a>
+      </p>
+      <p>Free platforms &amp; direct crypto · No PayPal · No GitHub Sponsors</p>
+    </footer>
+  </div>
+
+  <script>
+    async function copyAddr(id, btn) {
+      const text = document.getElementById(id).textContent.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      const prev = btn.textContent;
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = prev;
+        btn.classList.remove('copied');
+      }, 1400);
+    }
+  </script>
+</body>
+</html>
